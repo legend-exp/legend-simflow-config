@@ -490,9 +490,33 @@ liquid_argon_inside_minishroud_K42:
 liquid_argon_Ar39:
   template: $_/templates/default.mac
   generator: ~defines:Ar39
-  confinement: ~defines:lar_inside_wlsr
-  primaries_per_job: 15000000
+  confinement: ~defines:lar_around_array
+  primaries_per_job: 20000000
   number_of_jobs: 100
+
+# Ar39 split in two: bremsstrahlung photons with biased cross section...
+liquid_argon_Ar39_brem:
+  template: $_/templates/brem-bias.mac
+  generator: ~defines:Ar39
+  confinement: ~defines:lar_around_array
+  macro_substitutions:
+    BREM_BIAS_FACTOR: 30
+  primaries_per_job: 15000000
+  number_of_jobs: 1000
+
+# ...and betas alone with the photons killed at birth
+liquid_argon_Ar39_beta:
+  template: $_/templates/kill-brem-photons.mac
+  generator: ~defines:Ar39
+  confinement: >-
+    ~function:legendsimflow.confine.get_lar_minishroud_confine_commands(
+      <...>,
+      'minishroud_tube*',
+      True,
+      lar_name='liquid_argon'
+    )
+  primaries_per_job: 7000000
+  number_of_jobs: 54
 
 # p16-ssc simulations
 # -------------------
