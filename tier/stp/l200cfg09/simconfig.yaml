@@ -516,7 +516,7 @@ liquid_argon_Ar39_beta:
       lar_name='liquid_argon'
     )
   primaries_per_job: 7000000
-  number_of_jobs: 54
+  number_of_jobs: 1000
 
 # p16-ssc simulations
 # -------------------
