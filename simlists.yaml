@@ -14,3 +14,6 @@ l200cfg09:
   rdc:
     - sis1_z8580_slot3_Pb214_to_Po214
     - sis1_z8640_slot3_Pb214_to_Po214
+  ar39ana:
+    - liquid_argon_Ar39_brem
+    - liquid_argon_Ar39_beta
