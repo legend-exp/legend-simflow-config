@@ -1,0 +1,7 @@
+# l200cfg09 with PEN microshrouds around the HPGe detectors (study of the 42K
+# collected on them). The option needs legend-pygeom-l200 with
+# hpge_microshrouds; it builds no microshroud around the PPC detectors.
+executable: legend-pygeom-l200
+metadata_timestamp: 20250716T161517Z # p15+
+hpge_microshrouds:
+  detectors: all

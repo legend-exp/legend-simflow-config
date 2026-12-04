@@ -1,0 +1,143 @@
+# Study of PEN microshrouds around the HPGe detectors: the geometry of l200cfg09
+# with microshrouds (geom/l200cfg09micro-geom-config.yaml). Only the
+# simulations of the study are defined here.
+
+# 42K collected from the LAr on the surfaces near the HPGe detectors
+# ------------------------------------------------------------------
+# legend-simflow-k42-surface-vtx gives each detector a share of the decays
+# proportional to the volume of LAr attributed to it, and writes these volumes
+# to the vtx files (vtx/lar_volumes).
+
+hpge_surface_lar_in_microshroud_K42: &K42_hpge_surface
+  generator: ~defines:K42
+  template: $_/templates/step_limits.mac
+  confinement: ~vertices:hpge_surface_lar_in_microshroud
+  macro_substitutions:
+    STEP_SIZE: 20 um
+  primaries_per_job: 2000000
+  number_of_jobs: 10
+
+# the same without microshrouds, for comparison
+hpge_surface_lar_in_minishroud_K42:
+  <<: *K42_hpge_surface
+  confinement: ~vertices:hpge_surface_lar_in_minishroud
+  geom_config_extra:
+    hpge_microshrouds:
+      detectors: []
+
+microshrouds_outer_surface_K42:
+  <<: *K42_hpge_surface
+  confinement: ~vertices:microshroud_surface_lar_between_shrouds
+  primaries_per_job: 5000000
+  number_of_jobs: 20
+
+minishrouds_outer_surface_K42:
+  template: $_/templates/default.mac
+  generator: ~defines:K42
+  confinement: >-
+    ~function:legendsimflow.confine.get_minishroud_outer_surface_confine_commands(
+      <...>,
+      'minishroud_tube*'
+    )
+  primaries_per_job: 5000000
+  number_of_jobs: 100
+
+# 42K in the LAr inside the microshrouds, before it is collected
+liquid_argon_inside_microshroud_K42:
+  template: $_/templates/default.mac
+  generator: ~defines:K42
+  confinement: >-
+    ~function:legendsimflow.confine.get_lar_microshroud_confine_commands(
+      <...>
+    )
+  primaries_per_job: 2000000
+  number_of_jobs: 10
+
+# radiopurity of the PEN microshrouds
+# -----------------------------------
+# 232Th and 238U chains in segments that end at long-lived nuclides, and 40K, in
+# the bulk; 210Pb from radon plate-out on all faces of the films.
+
+microshrouds_Ra228_to_Ac228: &micro_bulk
+  template: $_/templates/default.mac
+  generator: ~defines:Ra228_to_Ac228
+  confinement: ~volumes.bulk:hpge_assembly_microshroud_pen_.*
+  primaries_per_job: 2000000
+  number_of_jobs: 5
+
+microshrouds_Pb212_to_Pb208:
+  <<: *micro_bulk
+  generator: ~defines:Pb212_to_Pb208
+  primaries_per_job: 1500000
+  number_of_jobs: 7
+
+microshrouds_Th234_to_Pa234:
+  <<: *micro_bulk
+  generator: ~defines:Th234_to_Pa234
+
+microshrouds_Pb214_to_Po214:
+  <<: *micro_bulk
+  generator: ~defines:Pb214_to_Po214
+  primaries_per_job: 1000000
+  number_of_jobs: 10
+
+microshrouds_K40:
+  <<: *micro_bulk
+  generator: ~defines:K40
+  primaries_per_job: 2500000
+  number_of_jobs: 7
+
+microshrouds_surface_Pb210_to_Bi210: &micro_surface
+  template: $_/templates/default.mac
+  generator: ~defines:Pb210_to_Bi210
+  confinement: ~volumes.surface:hpge_assembly_microshroud_pen_.*
+  primaries_per_job: 2000000
+  number_of_jobs: 10
+
+microshrouds_surface_Po210:
+  <<: *micro_surface
+  generator: ~defines:Po210
+  number_of_jobs: 2
+
+# radiopurity of the minishrouds, in the geometry with microshrouds
+# -----------------------------------------------------------------
+
+minishrouds_Ra228_to_Ac228: &mini_bulk
+  template: $_/templates/default.mac
+  generator: ~defines:Ra228_to_Ac228
+  confinement: ~volumes.bulk:minishroud_.*
+  primaries_per_job: 3000000
+  number_of_jobs: 4
+
+minishrouds_Pb212_to_Pb208:
+  <<: *mini_bulk
+  generator: ~defines:Pb212_to_Pb208
+  primaries_per_job: 2500000
+
+minishrouds_Th234_to_Pa234:
+  <<: *mini_bulk
+  generator: ~defines:Th234_to_Pa234
+
+minishrouds_Pb214_to_Po214:
+  <<: *mini_bulk
+  generator: ~defines:Pb214_to_Po214
+  primaries_per_job: 2000000
+  number_of_jobs: 5
+
+minishrouds_K40:
+  <<: *mini_bulk
+  generator: ~defines:K40
+  primaries_per_job: 5500000
+  number_of_jobs: 2
+
+minishrouds_surface_Pb210_to_Bi210: &mini_surface
+  template: $_/templates/default.mac
+  generator: ~defines:Pb210_to_Bi210
+  confinement: ~volumes.surface:minishroud_.*
+  primaries_per_job: 2000000
+  number_of_jobs: 10
+
+minishrouds_surface_Po210:
+  <<: *mini_surface
+  generator: ~defines:Po210
+  number_of_jobs: 2

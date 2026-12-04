@@ -1,0 +1,15 @@
+ssd:
+  grid_size_in_mm: 2
+
+drift_time_scan:
+  min_energy_in_keV: 1500
+  max_events: 10_000
+
+impurity_fit:
+  energy_range_in_keV: [1500, 2500]
+  drift_time_uncertainty_in_ns: 50
+  waveform_uncertainty: 0.5
+  drift_time_observables:
+    percentile: 90
+    smoothing_in_ns: 50
+    min_peak_fraction: 0.25
