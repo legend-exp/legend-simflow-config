@@ -1,8 +1,10 @@
 # 42K on the surfaces near the HPGe detectors, in proportion to the LAr volume
 # attributed to each detector (legend-simflow-k42-surface-vtx)
+#
+# On the HPGe surfaces, the decays from the LAr in the borehole of an ICPC are
+# placed on the borehole surfaces, the others on the rest of the detector surface
 
-# the HPGe surface, the LAr inside the detector's microshroud. The share of the
-# LAr in the borehole of an ICPC is placed on the borehole surfaces
+# the HPGe surface, the LAr inside the detector's microshroud
 hpge_surface_lar_in_microshroud:
   command: >-
     legend-simflow-k42-surface-vtx --population hpge-surface --lar-region
