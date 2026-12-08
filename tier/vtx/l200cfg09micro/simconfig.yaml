@@ -1,0 +1,30 @@
+# 42K on the surfaces near the HPGe detectors, in proportion to the LAr volume
+# attributed to each detector (legend-simflow-k42-surface-vtx)
+#
+# On the HPGe surfaces, the decays from the LAr in the borehole of an ICPC are
+# placed on the borehole surfaces, the others on the rest of the detector surface
+
+# the HPGe surface, the LAr inside the detector's microshroud
+hpge_surface_lar_in_microshroud:
+  command: >-
+    legend-simflow-k42-surface-vtx --population hpge-surface --lar-region
+    microshroud --gdml {GDML_FILE} --out-file {OUTPUT_FILE} --n-events
+    {N_EVENTS}
+  product: positions
+
+# the HPGe surface, the LAr inside the minishroud closest to the detector (in a
+# geometry without microshrouds)
+hpge_surface_lar_in_minishroud:
+  command: >-
+    legend-simflow-k42-surface-vtx --population hpge-surface --lar-region
+    minishroud --gdml {GDML_FILE} --out-file {OUTPUT_FILE} --n-events {N_EVENTS}
+  product: positions
+
+# the outer surface of the microshrouds, the LAr between the minishroud and the
+# microshrouds closest to the detector
+microshroud_surface_lar_between_shrouds:
+  command: >-
+    legend-simflow-k42-surface-vtx --population microshroud-surface --lar-region
+    between-shrouds --gdml {GDML_FILE} --out-file {OUTPUT_FILE} --n-events
+    {N_EVENTS}
+  product: positions
