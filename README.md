@@ -47,6 +47,6 @@ for a reference of all supported configurations.
 
 - `l200cfg09micro`: `l200cfg09` with PEN microshrouds around the HPGe detectors
   (`hpge_microshrouds` option of legend-pygeom-l200). It defines only the
-  simulations of the microshroud study: ⁴²K collected on the HPGe and microshroud
-  surfaces, weighted by the LAr volume around each detector, and the
+  simulations of the microshroud study: ⁴²K collected on the HPGe and
+  microshroud surfaces, weighted by the LAr volume around each detector, and the
   radiopurity of the microshrouds and minishrouds.
